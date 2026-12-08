@@ -35,10 +35,32 @@ document.getElementById('smallBtn').onclick = () => {
   setSize(size, size)
 }
 
-//close the whole app
-document.getElementById('quitBtn').onclick = () => window.close()
-
-//save what you type, load it when the app starts
+// save what you type
 text.value = localStorage.getItem('note') || ''
 text.oninput = () => localStorage.setItem('note', text.value)
+
+// ---------- dragging ----------
+let dragging = false
+let offsetX = 0
+let offsetY = 0
+
+function startDrag(e) {
+  dragging = true
+  offsetX = e.clientX - widget.offsetLeft
+  offsetY = e.clientY - widget.offsetTop
+}
+
+document.getElementById('grip').onmousedown = startDrag
+document.getElementById('topBar').onmousedown = startDrag
+
+document.onmousemove = (e) => {
+  if (dragging) {
+    widget.style.left = (e.clientX - offsetX) + 'px'
+    widget.style.top = (e.clientY - offsetY) + 'px'
+  }
+}
+
+document.onmouseup = () => {
+  dragging = false
+}
 
