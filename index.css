@@ -8,6 +8,7 @@ textarea {
 }
 
 body{
+  background-image: url("page.jpg");
   margin: 0;
   width: 100vw;
   height: 100vh;
@@ -16,10 +17,6 @@ body{
   -webkit-app-region: drag;
 }
 
-.icon{
-    background-image: url("book.png");
-
-}
 
 button{
   position: absolute;
@@ -35,31 +32,39 @@ background: transparent;
 }
 
 #leftPage{
-    bg-img: url("left.jpg");
     left: 12%;
 }
 
 #rightPage{
-    rightPage-img: url("right.jpg");
+    right: 12%;
 }
 
-.closeBtn{
-
+#closeBtn{
+  top: 5px;
+  right: 10px;
 }
 
 .openBtn{
-
-}
-
-.fullopeanBtn{
-
+  top: 5px;
+  left: 10px;
 }
 
 #pageno{
-
+  position: absolute;
+  bottom: 9%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
 }
 
 #nextBtn{
+  bottom: 8%;
+  left: 12%;
+}
 
+#prevBtn{
+  bottom: 8%;
+  left: 12%;
 }
 
