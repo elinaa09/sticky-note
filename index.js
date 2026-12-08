@@ -24,7 +24,7 @@ document.getElementById('closeBtn').onclick = () => {
 //  B = bigger page, S = smaller page
 document.getElementById('bigBtn').onclick = () => {
 if (size < 800) size = size + 50
-ipcRenderer.send('resize', size, size)
+ipcRendrer.send('resize', size, size)
 }
 
 document.getElementById('smallBtn').onclick = () => {
