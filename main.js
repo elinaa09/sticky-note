@@ -1,16 +1,23 @@
-const { app, BrowserWindow } = require('electron')
+const { app, BrowserWindow, ipcMain } = require('electron')
 
-const win = new BrowserWindow({
-    width: 500,   
-    height: 320,
-    frame: false,
-    transparent: true,
-    resizable: false,
-    alwaysOnTop: true,
+let win
+
+app.whenReady().then(() => {
+  win = new BrowserWindow({
+    width: 140,
+    height: 160,
+    frame: false,        // no window border
+    transparent: true,   // see-through background
+    alwaysOnTop: true,   // floats above other windows
     webPreferences: {
       nodeIntegration: true,
-      contextIsolation: false
-    }
+      contextIsolation: false,
+    },
   })
-
   win.loadFile('index.html')
+})
+
+// index.js sends "resize" and we change the window size here
+ipcMain.on('resize', (event, width, height) => {
+  win.setSize(width, height)
+})
