@@ -1,0 +1,109 @@
+* {
+  box-sizing: border-box; 
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+/* book */
+#bookView {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+#book{
+  width: 100px;
+  height: calc(100% - 50px);   
+  object-fit: contain;         
+  cursor: pointer;
+  animation: float 2s esease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(10px); }
+}
+
+#grip{
+  font-size: 12px;
+  cursor: move;
+  -webkit-app-region: drag; 
+}
+
+/* the box that holds the book or the page, and moves around */
+#widget {
+  position: fixed;
+  left: 60px;
+  top: 60px;
+  width: 200px;
+  height: 250px;
+}
+
+/* page */
+#pageView {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image: url(page.jpg);
+  background-size: 100% 100%; 
+}
+
+#text{
+ width:72% ;
+ height: calc(100% - 100px);
+ margin: 10px 1;           /* gap from the page edges */;
+ background: transparent;
+ position: absolute;
+ left: 14%;          
+ right: 14%;         
+ top: 80px;          
+ bottom: 14%;        
+ border: none;
+ outline: none; 
+ box-shadow: none;
+ resize:none;
+ font-family: "Segoe Print", "Comic Sans MS", cursive;
+ font-size: 16px;
+ line-height: 28px;          /* space between lines */
+ color: #2b2b6b;             
+ caret-color: #2b2b6b;  
+}
+
+
+/* hides the ugly scrollbar */
+#text::-webkit-scrollbar {
+  display: none;
+}
+
+
+#topBar{
+  height: 60px;
+  text-align: right;
+  padding: 25px 45px 0 0; 
+  -webkit-app-region: drag;
+}
+
+#topBar button{
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.4;              /* makes button fade into the page */
+  -webkit-app-region: no-drag;
+}
+
+#topBar button:hover {
+  opacity: 1;
+}
+
+
