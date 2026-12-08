@@ -1,1 +1,25 @@
 # sticky-note
+A tiny floating book that turns into a page you can write on.
+Click the book to open it, type your notes, and click -` to close it again.
+
+Built with Plain HTML, CSS and JavaScript, plus Electron for the desktop version.
+
+
+live demo: https://elinaa09.github.io/sticky-note/
+
+
+#Features
+- A book that floats up and down
+- Click it to turn it into a page
+- Type notes right on the page, saved automatically
+- "S" makes the page smaller, "B" makes it bigger
+- Drag it around by the " drag" handle or the top of the page
+- Both desktop and browser version
+
+#hot to run the desktop app
+
+npm install
+npx electron .
+
+-On Linux, if the window doesn't show, try:
+npx electron . --disable-gpu --no-sandbox
