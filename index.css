@@ -12,8 +12,9 @@ html, body {
 
 /* book */
 #bookView {
+  width: 100%;
+  height: 100%;
   text-align: center;
-  background-image: url(book.png);
 }
 
 #book{
@@ -31,14 +32,14 @@ html, body {
 
 #grip{
   font-size: 12px;
-  cursor: pointer;
+  cursor: move;
   -webkit-app-region: drag; 
 }
 
 /* page */
 #pageView {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   background-image: url(page.jpg);
   background-size: 100% 100%;   
 }
@@ -66,6 +67,6 @@ html, body {
   background: transparent;
   font-size: 18px;
   cursor: pointer;
-
+  -webkit-app-region: no-drag;
 }
 

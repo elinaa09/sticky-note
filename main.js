@@ -1,25 +1,27 @@
 const { app, BrowserWindow, ipcMain } = require('electron')
-
-app.disableHardwareAcceleration()   // fixes the graphics warning on Linux
+app.disableHardwareAcceleration()
 
 let win
 
 app.whenReady().then(() => {
   win = new BrowserWindow({
-    width: 140,
-    height: 160,
+    width: 200,
+    height: 250,
     frame: false,        // no window border
-    transparent: true,   // see-through background
-    alwaysOnTop: true,   // floats above other windows
-    webPreferences: {
+    alwaysOnTop: true,
+    show:true,   
+    webPreferences: {        // floats above other windows
       nodeIntegration: true,
       contextIsolation: false,
     },
   })
   win.loadFile('index.html')
+  win.webContents.openDevTools({ mode: 'detach' })//this will show why is it not working
+  console.log('window created')
 })
+     
 
-// index.js sends "resize" and we change the window size here
+// change the window size here
 ipcMain.on('resize', (event, width, height) => {
   win.setSize(width, height)
 })
