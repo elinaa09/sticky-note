@@ -1,5 +1,7 @@
 const { app, BrowserWindow, ipcMain } = require('electron')
 
+app.disableHardwareAcceleration()   // fixes the graphics warning on Linux
+
 let win
 
 app.whenReady().then(() => {
