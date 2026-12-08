@@ -1,13 +1,9 @@
-@font-face {
-  font-family: "Minecraft";
-  src: url("minecraft.ttf");
-}
-
 html, body {
   margin: 0;
   width: 100%;
   height: 100%;
   background: transparent;
+  overflow: hidden;
 }
 
 .hidden {
@@ -17,68 +13,59 @@ html, body {
 /* book */
 #bookView {
   text-align: center;
+  background-image: url(book.png);
 }
 
-textarea {
-  font-family: "Minecraft";
+#book{
+  width: 100px;
+  height: calc(100% - 50px);   /* leaves room for float and drag handle */
+  object-fit: contain;         /* shows the WHOLE image, never cuts it */
+  cursor: pointer;
+  animation: float 2s esease-in-out infinite;
 }
 
-body{
-  background-image: url("page.jpg");
-  margin: 0;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(10px); }
+}
+
+#grip{
+  font-size: 12px;
+  cursor: pointer;
+  -webkit-app-region: drag; 
+}
+
+/* page */
+#pageView {
   width: 100vw;
   height: 100vh;
-  background-color: transparent;
-  font-family: sans-serif;
+  background-image: url(page.jpg);
+  background-size: 100% 100%;   
+}
+
+#text{
+ width:80% ;
+ height: calc(100% - 60px);
+ margin: 0 10%;
+ background: transparent;
+ border: note;
+ outline: none;
+ resize:none;
+ font-size: 16px;
+}
+
+
+#topBar{
+  height: 30px;
+  text-align: right;
   -webkit-app-region: drag;
 }
 
-
-button{
-  position: absolute;
+#topBar button{
   border: none;
   background: transparent;
+  font-size: 18px;
   cursor: pointer;
-  font-size: 20px;
-  -webkit-app-region: no-drag;
-}
 
-
-
-#leftPage{
-    left: 12%;
-}
-
-#rightPage{
-    right: 12%;
-}
-
-#closeBtn{
-  top: 5px;
-  right: 10px;
-}
-
-.openBtn{
-  top: 5px;
-  left: 10px;
-}
-
-#pageno{
-  position: absolute;
-  bottom: 9%;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  font-size: 12px;
-}
-
-#nextBtn{
-  bottom: 8%;
-  left: 12%;
-}
-
-#prevBtn{
-  bottom: 8%;
-  left: 12%;
 }
 
