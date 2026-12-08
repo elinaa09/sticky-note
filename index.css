@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box; 
+}
+
 html, body {
   margin: 0;
   width: 100%;
@@ -46,19 +50,31 @@ html, body {
 
 #text{
  width:80% ;
- height: calc(100% - 60px);
- margin: 0 10%;
+ height: calc(100% - 100px);
+ margin: 10px 1;           /* gap from the page edges */;
  background: transparent;
- border: note;
- outline: none;
+ border: none;
+ outline: none; 
+ box-shadow: none;
  resize:none;
+ font-family: "Segoe Print", "Comic Sans MS", cursive;
  font-size: 16px;
+ line-height: 28px;          /* space between lines */
+ color: #2b2b6b;             
+ caret-color: #2b2b6b;      
+
+}
+
+/* hides the ugly scrollbar */
+#text::-webkit-scrollbar {
+  display: none;
 }
 
 
 #topBar{
-  height: 30px;
+  height: 60px;
   text-align: right;
+  padding: 25px 45px 0 0; 
   -webkit-app-region: drag;
 }
 
@@ -67,6 +83,12 @@ html, body {
   background: transparent;
   font-size: 18px;
   cursor: pointer;
+  opacity: 0.4;              /* makes button fade into the page */
   -webkit-app-region: no-drag;
 }
+
+#topBar button:hover {
+  opacity: 1;
+}
+
 

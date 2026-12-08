@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain } = require('electron')
+
 app.disableHardwareAcceleration()
 
 let win
@@ -9,6 +10,8 @@ app.whenReady().then(() => {
     height: 250,
     frame: false,        // no window border
     alwaysOnTop: true,
+    maximizable: false,    // wont make it huge
+    fullscreenable: false,
     show:true,   
     webPreferences: {        // floats above other windows
       nodeIntegration: true,
@@ -16,8 +19,6 @@ app.whenReady().then(() => {
     },
   })
   win.loadFile('index.html')
-  win.webContents.openDevTools({ mode: 'detach' })//this will show why is it not working
-  console.log('window created')
 })
      
 

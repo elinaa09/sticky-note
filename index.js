@@ -17,8 +17,8 @@ document.getElementById('book').onclick = () => {
 document.getElementById('closeBtn').onclick = () => {
   bookView.classList.add('hidden')
   pageView.classList.remove('hidden')
-  ipcRenderer.send('resize', 140, 160)
-  
+  ipcRenderer.send('resize', 200, 250)
+
 }
 
 //  B = bigger page, S = smaller page
@@ -28,11 +28,11 @@ ipcRenderer.send('resize', size, size)
 }
 
 document.getElementById('smallBtn').onclick = () => {
-  if (size > 240) size = size - 50
+  if (size > 250) size = size - 50
   ipcRenderer.send('resize', size, size)
 }
 
-//"x" -> close the whole app
+//close the whole app
 document.getElementById('quitBtn').onclick = () => window.close()
 
 //save what you type, load it when the app starts
