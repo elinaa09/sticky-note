@@ -64,3 +64,9 @@ document.onmouseup = () => {
   dragging = false
 }
 
+document.getElementById('closeZone').ondblclick = () => {
+  pageView.classList.add('hidden')
+  bookView.classList.remove('hidden')
+  setSize(200, 250)
+}
+

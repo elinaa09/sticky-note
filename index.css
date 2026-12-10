@@ -42,6 +42,7 @@ html, body {
 
 /* page */
 #pageView {
+  position: relative;
   width: 100%;
   height: 100%;
   background-image: url(page.jpg);
@@ -91,7 +92,7 @@ html, body {
   background: transparent;
   font-size: 18px;
   cursor: pointer;
-  opacity: 0.4;              /* makes button fade into the page */
+  opacity: 0.8;              /* makes button fade into the page */
   -webkit-app-region: no-drag;
 }
 
@@ -99,4 +100,11 @@ html, body {
   opacity: 1;
 }
 
-
+#closeZone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12%;
+  -webkit-app-region: no-drag;
+}

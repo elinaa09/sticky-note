@@ -14,17 +14,20 @@ document.getElementById('book').onclick = () => {
 }
 
 // go back to small book
-document.getElementById('closeBtn').onclick = () => {
-  bookView.classList.add('hidden')
-  pageView.classList.remove('hidden')
+// go back to the small book
+function goBackToBook() {
+  pageView.classList.add('hidden')
+  bookView.classList.remove('hidden')
   ipcRenderer.send('resize', 200, 250)
-
 }
+
+document.getElementById('closeBtn').onclick = goBackToBook
+document.getElementById('closeZone').ondblclick = goBackToBook
 
 //  B = bigger page, S = smaller page
 document.getElementById('bigBtn').onclick = () => {
 if (size < 800) size = size + 50
-ipcRendrer.send('resize', size, size)
+ipcRenderer.send('resize', size, size)
 }
 
 document.getElementById('smallBtn').onclick = () => {
