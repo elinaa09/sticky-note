@@ -20,6 +20,9 @@ live demo: https://elinaa09.github.io/sticky-note/
 - Drag it around by the " drag" handle or the top of the page
 - Both desktop and browser version
 
+
+<img width="410" height="1031" alt="image1" src="https://github.com/user-attachments/assets/1c1f3037-0fc4-4151-9c9a-cddb3b07f696" />
+
 #hot to run the desktop app
 
 npm install
