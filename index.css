@@ -26,7 +26,7 @@ html, body {
   height: calc(100% - 50px);   /* leaves room for float and drag handle */
   object-fit: contain;         /* shows the WHOLE image, never cuts it */
   cursor: pointer;
-  animation: float 2s esease-in-out infinite;
+  animation: float 2s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -47,7 +47,6 @@ html, body {
   height: 100%;
   background-image: url(page.jpg);
   background-size: 100% 100%;  
-  -webkit-app-region: drag; 
 }
 
 #text{
